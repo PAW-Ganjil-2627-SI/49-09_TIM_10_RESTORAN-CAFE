@@ -15,3 +15,8 @@ Route::prefix('{modul}')
         Route::put('/{id}', [CafeController::class, 'update'])->whereNumber('id')->name('cafe.update');
         Route::delete('/{id}', [CafeController::class, 'destroy'])->whereNumber('id')->name('cafe.destroy');
     });
+
+// Endpoint API untuk praktikum deployment
+Route::get('/api/staff', function () {
+    return \Illuminate\Support\Facades\DB::table('staff')->get();
+});
