@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -25,7 +26,6 @@ Route::get('/menu/{menu}', [CustomerMenuController::class, 'show'])
 
 // Halaman yang membutuhkan autentikasi
 Route::middleware('auth')->group(function () {
-
     Route::resource('categories', CategoryController::class)
         ->except(['show']);
 
@@ -41,4 +41,5 @@ Route::get('/api/menus', function () {
 });
 
 // Master Meja & Area
-Route::resource('meja', MejaController::class);
+Route::resource('meja', MejaController::class)
+    ->except(['show']);
